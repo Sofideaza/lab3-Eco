@@ -1,17 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APP 1</title>
+    <title>App Consumidor</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-    <h1>APP 1</h1>
-    <button id="get-btn">GET</button>
+    <div id="login-page" class="page">
+        <h1>App Consumidor</h1>
+        <div class="login-form">
+            <h2>Iniciar Sesión</h2>
+            
+            <input type="email" id="email" placeholder="Correo electrónico" value="juan@email.com">
+            <input type="password" id="password" placeholder="Contraseña" value="123">
+            <button onclick="login()">Iniciar Sesión</button>
+            <p id="login-message"></p>
+        </div>
+    </div>
+
+    <div id="main-page" class="page hidden">
+        <header>
+            <h1>Bienvenido, <span id="user-name"></span></h1>
+            <button onclick="logout()">Cerrar Sesión</button>
+        </header>
+
+        <nav>
+            <button onclick="showSection('stores')">Tiendas</button>
+            <button onclick="showSection('cart')">Carrito</button>
+            <button onclick="showSection('orders')">Mis Órdenes</button>
+        </nav>
+
+        <div id="stores-section" class="section">
+            <h2>Tiendas Disponibles</h2>
+            <div id="stores-list"></div>
+        </div>
+
+        <div id="store-details-section" class="section hidden">
+            <h2>Productos de <span id="store-name"></span></h2>
+            <div id="products-list"></div>
+            <button onclick="showSection('stores')" class="back-button"> ← Volver a Tiendas
+            </button>
+        </div>
+
+        <div id="cart-section" class="section hidden">
+            <h2>Carrito de Compras</h2>
+            <div id="cart-items"></div>
+            <p>Total: $<span id="cart-total">0</span></p>
+            <button onclick="placeOrder()" id="checkout-btn">Realizar Pedido</button>
+        </div>
+
+        <div id="orders-section" class="section hidden">
+            <h2>Mis Órdenes</h2>
+            <div id="orders-list"></div>
+        </div>
+    </div>
+
     <script src="index.js"></script>
 </body>
-
 </html>

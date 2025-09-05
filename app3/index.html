@@ -1,17 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APP 3</title>
+    <title>App Repartidor</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-    <h1>APP 3</h1>
-    <button id="get-btn">GET</button>
+    <div id="login-page" class="page">
+        <h1>App Repartidor</h1>
+        <div class="login-form">
+            <h2>Iniciar Sesión</h2>
+            
+            <input type="email" id="email" placeholder="Correo electrónico" value="repartidor@email.com">
+            <input type="password" id="password" placeholder="Contraseña" value="123">
+            <button onclick="login()">Iniciar Sesión</button>
+            <p id="login-message"></p>
+        </div>
+    </div>
+
+    <div id="main-page" class="page hidden">
+        <header>
+            <h1>Bienvenido, <span id="user-name"></span></h1>
+            <button onclick="logout()">Cerrar Sesión</button>
+        </header>
+
+        <nav>
+            <button onclick="showSection('available-orders')">Órdenes Disponibles</button>
+            <button onclick="showSection('accepted-orders')">Mis Órdenes</button>
+        </nav>
+
+        <div id="available-orders-section" class="section">
+            <h2>Órdenes Disponibles</h2>
+            <div id="available-orders-list"></div>
+        </div>
+
+        <div id="order-details-section" class="section hidden">
+            <h2>Detalles de la Orden</h2>
+            <div id="order-details"></div>
+            <div class="action-buttons">
+                <button onclick="acceptOrder()" id="accept-order-btn">Aceptar Orden</button>
+                <button onclick="showSection('available-orders')" class="back-btn">Volver</button>
+            </div>
+        </div>
+
+        <div id="accepted-orders-section" class="section hidden">
+            <h2>Órdenes Aceptadas</h2>
+            <div id="accepted-orders-list"></div>
+        </div>
+    </div>
+
     <script src="index.js"></script>
 </body>
-
 </html>
